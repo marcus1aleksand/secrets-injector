@@ -1,12 +1,15 @@
 name: Lint and Security Scan
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
-    types: 
+    types:
       - opened
-      - synchronize 
+      - synchronize
       - reopened
 
 permissions:
@@ -27,6 +30,10 @@ jobs:
         working-directory: chart
         run: |
           helm lint .
+
+      - name: Run helm render regression tests
+        run: |
+          bash scripts/helm-render-test.sh
 
   scan-helm:
     runs-on: ubuntu-latest

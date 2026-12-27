@@ -2,12 +2,36 @@ clustersecretstore:
   name: cluster-azure-backend
   providerType: azurekv
   azurekv:
-    # tenantid -- Azure Tenant ID
+    # authType -- Azure Key Vault authentication method. Leave it empty to pick
+    # the method automatically: an identityid means ManagedIdentity, no
+    # identityid means ServicePrincipal.
+    #   ManagedIdentity   -- use the workload managed identity
+    #   ServicePrincipal  -- use the client id / client secret of a service principal
+    authType: ""
+    # tenantid -- Azure Tenant ID (ServicePrincipal authentication)
     tenantid: "changeme"
     # vaulturl -- Azure Target Keyvault URL
     vaulturl: "changeme"
-    # identityid -- Azure Managed Identity ClientID
+    # identityid -- Azure Managed Identity ClientID (ManagedIdentity authentication)
     identityid: "changeme"
+    # clientid -- K8s Secret holding the service principal client id
+    #   (ServicePrincipal authentication only)
+    clientid:
+      # name -- Name of the K8s Secret holding the client id
+      name: ""
+      # namespace -- Namespace of the K8s Secret holding the client id
+      namespace: ""
+      # id -- Key within the K8s Secret holding the client id
+      id: ""
+    # clientsecret -- K8s Secret holding the service principal client secret
+    #   (ServicePrincipal authentication only)
+    clientsecret:
+      # name -- Name of the K8s Secret holding the client secret
+      name: ""
+      # namespace -- Namespace of the K8s Secret holding the client secret
+      namespace: ""
+      # id -- Key within the K8s Secret holding the client secret
+      id: ""
   # AWS Secrets Manager configuration
   #providerType: aws
   aws:
@@ -28,15 +52,6 @@ clustersecretstore:
   #    tokenName: "vault-token"
   #    tokenNamespace: secretsoperator
   #    tokenKey: "vault-token"
-## FOR SP AUTHENTICATION
-  #clientid:
-  #  name: azure-secret-sp
-  #  namespace: eso
-  #  id: ClientID
-  #clientsecret:
-  #  name: azure-secret-sp
-  #  namespace: eso
-  #  id: ClientSecret
 externalsecrets:
   ### For Azure Keyvault Secrets containing single value keys the following pattern can be used to declare the target secrets:
   #-
