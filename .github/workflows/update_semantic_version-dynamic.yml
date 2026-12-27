@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - 'chart/**'
+      # Chart.yaml holds the released chart version and is rewritten by this
+      # workflow itself. Without the exclusion the workflow re-triggers on its
+      # own version bump commit.
+      - '!chart/Chart.yaml'
 
 permissions:
   contents: write

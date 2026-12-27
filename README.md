@@ -330,9 +330,16 @@ externalsecrets:
 |-----------|------|---------|-------------|
 | `clustersecretstore.name` | string | `cluster-azure-backend` | Name of the ClusterSecretStore resource |
 | `clustersecretstore.providerType` | string | `azurekv` | Provider type: `azurekv`, `aws`, or `vault` |
+| `clustersecretstore.azurekv.authType` | string | `""` | `ManagedIdentity` or `ServicePrincipal`. Empty picks the method automatically |
 | `clustersecretstore.azurekv.tenantid` | string | — | Azure AD Tenant ID |
 | `clustersecretstore.azurekv.vaulturl` | string | — | Azure Key Vault URL |
 | `clustersecretstore.azurekv.identityid` | string | — | Managed Identity Client ID |
+| `clustersecretstore.azurekv.clientid.name` | string | — | K8s Secret name holding the service principal client id |
+| `clustersecretstore.azurekv.clientid.namespace` | string | — | Namespace of the client id secret |
+| `clustersecretstore.azurekv.clientid.id` | string | — | Key holding the client id |
+| `clustersecretstore.azurekv.clientsecret.name` | string | — | K8s Secret name holding the service principal client secret |
+| `clustersecretstore.azurekv.clientsecret.namespace` | string | — | Namespace of the client secret secret |
+| `clustersecretstore.azurekv.clientsecret.id` | string | — | Key holding the client secret |
 | `clustersecretstore.aws.region` | string | `us-east-1` | AWS region |
 | `clustersecretstore.aws.auth.serviceAccountName` | string | — | K8s SA with IRSA annotation |
 | `clustersecretstore.vault.server` | string | — | Vault server URL |

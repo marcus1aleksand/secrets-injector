@@ -13,6 +13,7 @@ Complete reference for all `values.yaml` parameters.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
+| `clustersecretstore.azurekv.authType` | string | `ManagedIdentity` or `ServicePrincipal`. Empty picks the method automatically: an `identityid` means `ManagedIdentity`, no `identityid` means `ServicePrincipal` |
 | `clustersecretstore.azurekv.tenantid` | string | Azure AD Tenant ID |
 | `clustersecretstore.azurekv.vaulturl` | string | Key Vault URL (e.g., `https://my-vault.vault.azure.net`) |
 | `clustersecretstore.azurekv.identityid` | string | Managed Identity Client ID (for MI auth) |
